@@ -176,7 +176,7 @@ export function AccessForms({ onAccess, editingProfile, onCancelEdit }: AccessFo
 
       <div className="glass-card mt-5 flex gap-3 rounded-3xl p-4 text-sm text-cyan-50 light:text-sky-900">
         <ShieldCheck className="mt-0.5 shrink-0" size={18} />
-        <p>Los perfiles se guardan solo en este dispositivo. Las credenciales no se envían a ningún servidor propio.</p>
+        <p>Los perfiles se guardan en este dispositivo. Para cargar la lista, la guía o los canales, el servidor de DAVID TV puede recibir las URL y las credenciales del proveedor.</p>
       </div>
     </GlassPanel>
   );
