@@ -45,10 +45,10 @@ export function EpgPanel({ channel }: { channel?: IPTVChannel }) {
 
   return (
     <section>
-      <div className="mb-3 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-sky-100">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-(--text-primary)">
           <CalendarClock size={18} />
-          <h3 className="font-semibold">EPG</h3>
+          <h3 className="font-semibold">Guía TV</h3>
         </div>
         <EpgNavigation
           onDateChange={setSelectedDateText}
@@ -65,7 +65,7 @@ export function EpgPanel({ channel }: { channel?: IPTVChannel }) {
       {channel && status === "loading" ? <div className="glass-card rounded-2xl p-4 text-sm text-slate-400 light:text-slate-700">Cargando EPG...</div> : null}
       {channel && status === "error" ? <div className="rounded-2xl border border-rose-300/20 bg-rose-500/10 p-4 text-sm text-rose-100">{error}</div> : null}
       {channel && status !== "loading" && status !== "error" ? <EpgTimeline focusMs={focusMs} programs={programs} /> : null}
-      {current ? <p className="mt-2 text-xs text-amber-200">Actual: {current.title}</p> : null}
+      {current ? <p className="mt-2 text-xs text-(--accent)">Actual: {current.title}</p> : null}
     </section>
   );
 }

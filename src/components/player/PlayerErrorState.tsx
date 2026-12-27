@@ -20,8 +20,8 @@ export function PlayerErrorState({ error, onRetry }: PlayerErrorStateProps) {
   const showTechnicalDetails = process.env.NODE_ENV === "development" && (error.technicalDetail || error.diagnostics);
 
   return (
-    <div className="absolute inset-0 z-20 grid place-items-center bg-slate-950/72 p-4 backdrop-blur-md light:bg-white/72">
-      <div className="max-w-xl rounded-[1.75rem] border border-rose-300/25 bg-rose-500/12 p-5 text-rose-50 shadow-[0_24px_90px_rgba(244,63,94,0.18)] light:bg-rose-50/92 light:text-rose-900">
+    <div className="absolute inset-0 bottom-16 z-20 grid items-start justify-items-center overflow-auto sm:items-center-safe bg-slate-950/72 p-4 backdrop-blur-md light:bg-white/72">
+      <div className="min-w-0 max-w-xl wrap-anywhere rounded-[1.75rem] border border-rose-300/25 bg-rose-500/12 p-2 sm:p-5 text-rose-50 shadow-[0_24px_90px_rgba(244,63,94,0.18)] light:bg-rose-50/92 light:text-rose-900">
         <div className="flex gap-3">
           <AlertTriangle className="mt-1 shrink-0" size={22} />
           <div>

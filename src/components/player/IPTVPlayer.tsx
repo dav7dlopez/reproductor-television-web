@@ -1023,7 +1023,7 @@ export function IPTVPlayer() {
           strategy={strategyPreference}
         />
 
-        <PlayerControls channel={channel} onFullscreen={requestFullscreen} onPlayPause={togglePlayPause} onRetry={retry} onToggleMute={toggleMute} onTogglePiP={togglePiP} onVolumeChange={changeVolume} onStop={stopPlayback} />
+        {channel && <PlayerControls channel={channel} onFullscreen={requestFullscreen} onPlayPause={togglePlayPause} onRetry={retry} onToggleMute={toggleMute} onTogglePiP={togglePiP} onVolumeChange={changeVolume} onStop={stopPlayback} />}
       </div>
     </GlassPanel>
   );
@@ -1031,14 +1031,10 @@ export function IPTVPlayer() {
 
 function EmptyPlayerState() {
   return (
-    <div className="absolute inset-x-0 top-0 bottom-28 flex items-center justify-center px-5 pt-5 text-center sm:bottom-24 sm:px-6">
-      <div className="-translate-y-5 sm:-translate-y-3">
-        <div className="mx-auto grid h-12 w-12 place-items-center rounded-3xl border border-sky-300/25 bg-sky-300/12 text-sky-100 shadow-[0_10px_30px_rgba(14,165,233,0.2)] light:border-sky-400/35 light:bg-white/85 light:text-sky-700 sm:h-16 sm:w-16">
-          <MonitorPlay size={28} />
-        </div>
-        <h2 className="mt-2 text-[clamp(1.45rem,4.4vw,3.1rem)] font-semibold leading-tight text-slate-100 light:text-slate-900">Selecciona un canal para empezar</h2>
-        <p className="mx-auto mt-1 max-w-md text-[11px] text-slate-300 light:text-slate-700 sm:text-sm">Pulsa cualquier canal del listado para comenzar la reproducción.</p>
-      </div>
+    <div className="absolute inset-0 grid place-content-center bg-[linear-gradient(#080a0f44,#080a0fe6),url(/cumbres.jpg)] bg-cover bg-center px-4 text-center text-white">
+      <MonitorPlay className="mx-auto mb-2 text-[#c4fa68]" size={34} />
+      <h2 className="text-xl font-bold tracking-tight sm:text-3xl">Elige un canal</h2>
+      <p className="mt-1 text-sm text-white/85">Selecciona una emisión para empezar.</p>
     </div>
   );
 }

@@ -156,7 +156,7 @@ export function AccessForms({ onAccess, editingProfile, onCancelEdit }: AccessFo
         <form className="mt-6 grid gap-4" onSubmit={submitM3U}>
           <Input label="Nombre del perfil" name="m3u-name" onChange={(event) => setM3u({ ...m3u, name: event.target.value })} placeholder="Casa, iPad, proveedor autorizado..." required value={m3u.name} />
           <Input label="URL M3U/M3U8" name="m3u-url" onChange={(event) => setM3u({ ...m3u, m3uUrl: event.target.value })} placeholder="https://proveedor-autorizado.com/playlist.m3u" required type="url" value={m3u.m3uUrl} />
-          <Input helper="Opcional. Se usará en una fase posterior para XMLTV." label="URL EPG" name="m3u-epg" onChange={(event) => setM3u({ ...m3u, epgUrl: event.target.value })} placeholder="https://proveedor-autorizado.com/epg.xml" type="url" value={m3u.epgUrl} />
+          <Input helper="Opcional. Añade una guía XMLTV para ver la programación." label="URL EPG" name="m3u-epg" onChange={(event) => setM3u({ ...m3u, epgUrl: event.target.value })} placeholder="https://proveedor-autorizado.com/epg.xml" type="url" value={m3u.epgUrl} />
           <SaveCheckbox checked={m3u.shouldSave} onChange={(checked) => setM3u({ ...m3u, shouldSave: checked })} />
           <Button disabled={isSubmitting} type="submit">{editingProfile?.type === "m3u" ? "Guardar cambios" : "Entrar con M3U"}</Button>
         </form>

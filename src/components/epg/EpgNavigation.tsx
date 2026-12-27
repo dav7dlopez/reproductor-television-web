@@ -25,7 +25,7 @@ export function EpgNavigation({ onPrevious, onNow, onNext, selectedDate, onDateC
       <label className="glass-surface ml-auto inline-flex items-center rounded-xl px-2 py-1 text-xs text-slate-200 light:text-slate-800">
         <span className="sr-only">Fecha EPG</span>
         <input
-          className="bg-transparent text-xs text-slate-100 outline-none [color-scheme:dark]"
+          className="bg-transparent text-xs text-(--text-primary) [color-scheme:dark] light:[color-scheme:light]"
           onChange={(event) => onDateChange(event.target.value)}
           type="date"
           value={selectedDate}

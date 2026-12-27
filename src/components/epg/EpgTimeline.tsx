@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { formatProgramTime, getCurrentProgram, getProgramProgress, sortProgramsByDate } from "@/lib/epg/epgUtils";
 import type { EpgProgram } from "@/types/epg";
 
@@ -91,13 +91,25 @@ export function EpgTimeline({ programs, focusMs }: EpgTimelineProps) {
   const minutesInWindow = windowDurationMs / (60 * 1000);
   const timelineWidthPx = Math.max(760, minutesInWindow * 3.2);
 
+  const timeline = useRef<HTMLDivElement>(null);
+  const hasPrograms = sortedPrograms.length > 0;
+  useEffect(() => {
+    const element = timeline.current;
+    if (!element) return;
+    const observer = new ResizeObserver(() => {
+      element.scrollLeft = (element.scrollWidth - element.clientWidth) / 2;
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [hasPrograms]);
+
   if (sortedPrograms.length === 0) {
     return <div className="glass-card rounded-2xl p-4 text-sm text-slate-400 light:text-slate-700">Sin programación disponible.</div>;
   }
 
   return (
     <div className="min-w-0 space-y-3">
-      <div className="glass-card overflow-x-auto rounded-2xl p-3">
+      <div ref={timeline} className="glass-card overflow-x-auto rounded-2xl p-3">
         <div className="min-w-full" style={{ width: `max(100%, ${timelineWidthPx}px)` }}>
           <div className="mb-2 grid grid-cols-9 gap-2 px-1 text-[11px] text-slate-300 light:text-slate-700">
             {ticks.map((tick) => (

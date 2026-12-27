@@ -36,7 +36,7 @@ export function PlayerControls({ channel, onFullscreen, onPlayPause, onRetry, on
       <div className="glass-player-controls pointer-events-auto mx-auto w-full max-w-[34rem] rounded-2xl p-1.5 sm:max-w-[42rem] sm:p-2">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[9px] uppercase tracking-[0.13em] text-sky-200 sm:text-xs sm:tracking-[0.18em] light:text-sky-700">{channel?.name ?? "Sin canal seleccionado"}</p>
+            <p className="truncate text-[9px] uppercase tracking-[0.13em] text-(--accent) sm:text-xs sm:tracking-[0.18em] light:text-sky-700">{channel?.name ?? "Sin canal seleccionado"}</p>
             <h3 className="truncate text-[11px] font-semibold text-white sm:text-sm light:text-slate-900">{nowProgram?.title ?? "Sin EPG"}</h3>
           </div>
 
@@ -57,7 +57,7 @@ export function PlayerControls({ channel, onFullscreen, onPlayPause, onRetry, on
             </button>
             <label className="hidden items-center gap-2 rounded-xl border border-white/12 bg-white/8 px-2 py-1.5 backdrop-blur-xl light:border-slate-300/70 light:bg-white/70 md:flex">
               <span className="sr-only">Volumen</span>
-              <input className="w-20 accent-sky-300" disabled={!channel} max="1" min="0" onChange={(event) => onVolumeChange(Number(event.target.value))} step="0.05" type="range" value={muted ? 0 : volume} />
+              <input className="w-20 accent-(--accent)" disabled={!channel} max="1" min="0" onChange={(event) => onVolumeChange(Number(event.target.value))} step="0.05" type="range" value={muted ? 0 : volume} />
             </label>
             {isPiPAvailable ? <PipButton className={controlButtonClass} isActive={isPiPActive} onToggle={onTogglePiP} /> : null}
             <button aria-label="Pantalla completa" className={controlButtonClass} disabled={!channel} onClick={onFullscreen} type="button">
